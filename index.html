@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Secret Birthday Gift 💖</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Caveat:wght@600;700&family=Courier+Prime&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<canvas id="confetti-canvas"></canvas>
+
+<div class="stage">
+  <!-- 1. CURTAIN & COUNTDOWN -->
+  <div id="curtain-screen">
+    <div class="curtain curtain-left"></div>
+    <div class="curtain curtain-right"></div>
+    <div class="clock-wrapper">
+      <div class="analog-clock">
+        <div class="hand hour-hand"></div>
+        <div class="hand min-hand"></div>
+        <div class="hand sec-hand" id="sec-hand"></div>
+        <div class="clock-center"></div>
+      </div>
+      <div class="digital-box">
+        <small>BIRTHDAY COUNTDOWN</small>
+        <div id="countdown-text">11:59:57</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. PASSCODE SCREEN -->
+  <div id="screen-passcode" class="screen active">
+    <div class="pass-left">
+      <div class="scallop-frame">
+        <div class="sticker-emoji" id="pass-sticker">🎂</div>
+        <small style="color:#7058a3; margin-top:8px;">Hint: Your Birth Date</small>
+      </div>
+    </div>
+    <div class="pass-right">
+      <h2>Enter a passcode</h2>
+      <p class="pass-hint" id="pass-hint">Enter the 4-digit secret passcode 💖</p>
+      <div class="pin-dots" id="pin-dots">
+        <div class="pin-box"></div>
+        <div class="pin-box"></div>
+        <div class="pin-box"></div>
+        <div class="pin-box"></div>
+      </div>
+      <div class="keypad">
+        <button class="key-btn" onclick="pressKey('1')">1</button>
+        <button class="key-btn" onclick="pressKey('2')">2</button>
+        <button class="key-btn" onclick="pressKey('3')">3</button>
+        <button class="key-btn" onclick="pressKey('4')">4</button>
+        <button class="key-btn" onclick="pressKey('5')">5</button>
+        <button class="key-btn" onclick="pressKey('6')">6</button>
+        <button class="key-btn" onclick="pressKey('7')">7</button>
+        <button class="key-btn" onclick="pressKey('8')">8</button>
+        <button class="key-btn" onclick="pressKey('9')">9</button>
+        <button class="key-btn" onclick="clearPin()">⌫</button>
+        <button class="key-btn" onclick="pressKey('0')">0</button>
+        <button class="key-btn heart-btn" onclick="checkPin()">♥</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. INTERACTIVE PROMPT -->
+<div id="screen-prompt" class="screen gingham-bg">
+  <div class="inner-card">
+    <h1 class="red-title" id="prompt-title">I have made something for you</h1>
+    <div class="sticker-emoji" id="prompt-sticker">🥳</div>
+    <p id="prompt-sub" style="font-size: 16px; color:#555;">Do you wanna see it?</p>
+    <div class="btn-row" id="prompt-buttons">
+      <button class="pill-btn" onclick="handlePromptYes()">YES</button>
+      <button class="pill-btn secondary" id="no-btn" onclick="handlePromptNo()">NO</button>
+    </div>
+  </div>
+</div>
+
+  <!-- 4. MYSTERY BOXES -->
+  <div id="screen-gifts" class="screen">
+    <div class="gifts-row">
+      <div class="heart-box" onclick="openGift('memories')">
+        <svg class="heart-svg" viewBox="0 0 100 100">
+          <!-- Api lilin -->
+          <path d="M50 12 C54 18 55 24 50 26 C45 24 46 18 50 12 Z" fill="#ffb703"/>
+          <!-- Lilin -->
+          <rect x="46" y="26" width="8" height="16" rx="2" fill="#ff758f"/>
+          <!-- Kue bagian atas -->
+          <rect x="24" y="42" width="52" height="18" rx="6" fill="#e63946"/>
+          <!-- Lelehan krim -->
+          <path d="M24 48 Q32 56 40 48 Q50 56 60 48 Q68 56 76 48 L76 42 Q76 38 70 38 L30 38 Q24 38 24 42 Z" fill="#fff"/>
+          <!-- Kue bagian bawah -->
+          <rect x="18" y="60" width="64" height="24" rx="8" fill="#c1121f"/>
+          <!-- Piring -->
+          <rect x="12" y="84" width="76" height="6" rx="3" fill="#ffd6df"/>
+        </svg>
+        <span class="gift-label">Memories</span>
+      </div>
+
+      <div class="heart-box" onclick="openGift('letter')">
+        <svg class="heart-svg" viewBox="0 0 100 100">
+          <path d="M50 12 C54 18 55 24 50 26 C45 24 46 18 50 12 Z" fill="#ffb703"/>
+          <rect x="46" y="26" width="8" height="16" rx="2" fill="#ff758f"/>
+          <rect x="24" y="42" width="52" height="18" rx="6" fill="#e63946"/>
+          <path d="M24 48 Q32 56 40 48 Q50 56 60 48 Q68 56 76 48 L76 42 Q76 38 70 38 L30 38 Q24 38 24 42 Z" fill="#fff"/>
+          <rect x="18" y="60" width="64" height="24" rx="8" fill="#c1121f"/>
+          <rect x="12" y="84" width="76" height="6" rx="3" fill="#ffd6df"/>
+        </svg>
+        <span class="gift-label">Letter</span>
+      </div>
+
+      <div class="heart-box" onclick="openGift('cake')">
+        <svg class="heart-svg" viewBox="0 0 100 100">
+          <path d="M50 12 C54 18 55 24 50 26 C45 24 46 18 50 12 Z" fill="#ffb703"/>
+          <rect x="46" y="26" width="8" height="16" rx="2" fill="#ff758f"/>
+          <rect x="24" y="42" width="52" height="18" rx="6" fill="#e63946"/>
+          <path d="M24 48 Q32 56 40 48 Q50 56 60 48 Q68 56 76 48 L76 42 Q76 38 70 38 L30 38 Q24 38 24 42 Z" fill="#fff"/>
+          <rect x="18" y="60" width="64" height="24" rx="8" fill="#c1121f"/>
+          <rect x="12" y="84" width="76" height="6" rx="3" fill="#ffd6df"/>
+        </svg>
+        <span class="gift-label">Make a Wish</span>
+      </div>
+    </div>
+
+    <div class="gift-prompt">
+      🎁 Tap on any mystery box to unlock your gifts!
+    </div>
+  </div>
+
+  <!-- 5. GIFT 1: MEMORIES GALLERY -->
+  <div id="screen-memories" class="screen">
+    <div class="bunting">
+      <span>M</span><span>E</span><span>M</span><span>O</span><span>R</span><span>I</span><span>E</span><span>S</span>
+    </div>
+    <div class="carousel-wrap">
+      <button class="nav-arrow" onclick="shiftGallery(-1)">❮</button>
+      <div class="gallery-track" id="gallery-track"></div>
+      <button class="nav-arrow" onclick="shiftGallery(1)">❯</button>
+    </div>
+
+    <p class="memories-note">
+      We Don't Have Any photo's together yet :( <br>
+      Let's unlock many beautiful memories in future
+    </p>
+
+    <button class="pill-btn" onclick="showScreen('screen-gifts')">← Back to Gifts</button>
+  </div>
+
+  <!-- 6. GIFT 2: BIRTHDAY LETTER -->
+  <div id="screen-letter" class="screen">
+    <div class="letter-photo">
+      <img src="assets/foto-surat.jpg" alt="For You" class="letter-img" />
+      <small style="color:#7058a3; font-weight:600; margin-top:6px;">For You 💖</small>
+    </div>
+    <div class="letter-box">
+      <div id="typewriter-text"></div>
+      <div>
+        <button class="pill-btn" style="background:#fff; color:#7058a3; box-shadow:0 4px 0 #d5c8ee;" onclick="showScreen('screen-gifts')">← Back to Gifts</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. GIFT 3: BIRTHDAY CAKE -->
+  <div id="screen-cake" class="screen gingham-bg">
+    <div class="inner-card">
+      <h1 class="red-title" id="cake-title">MAKE A WISH ✨</h1>
+      <div class="cake-area">
+        <div class="candles-row" id="candles-row">
+          <div class="candle" onclick="blowCandle(this)"><div class="flame"></div></div>
+          <div class="candle" onclick="blowCandle(this)"><div class="flame"></div></div>
+          <div class="candle" onclick="blowCandle(this)"><div class="flame"></div></div>
+          <div class="candle" onclick="blowCandle(this)"><div class="flame"></div></div>
+          <div class="candle" onclick="blowCandle(this)"><div class="flame"></div></div>
+        </div>
+        <div class="cake-top"></div>
+        <div class="cake-bottom"></div>
+      </div>
+      <p class="wish-msg" id="wish-msg">Tap setiap lilin untuk meniupnya!</p>
+      <div class="btn-row">
+        <button class="pill-btn" onclick="relightCandles()">🔥 Relight Candles</button>
+        <button class="pill-btn secondary" onclick="showScreen('screen-gifts')">← Back to Gifts</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
