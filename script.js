@@ -11,9 +11,9 @@ const MEMORIES_DATA = [
 
 const LETTER_CONTENT = `Happy birthday to my favourite Si Kecilll! 🤍
 
-Semoga tahun ini membawa semua hal baik yang kamu impikan dan lebih banyak kebahagiaan lagi. Terima kasih sudah membuat hari-hariku jauh lebih indah dan berarti.
+Semoga dengan bertambahnya umur makin banyak hal baik yang menunggu kedepannya, selalu diberikan kesehatan dan kebahagiaan diumur 17 tahun ini yaa..
 
-Aku beruntung banget bisa mengenalmu, dan nggak sabar untuk bikin lebih banyak kenangan bareng.
+Seneng banget bisa kenal kamu lebih dalam, kedepannya yuk bikin banyak kenangan indah bareng hehe
 
 Happy birthday! Love you more than you know. 💖🎂`;
 
